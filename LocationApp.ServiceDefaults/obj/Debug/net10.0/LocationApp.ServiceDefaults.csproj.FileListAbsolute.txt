@@ -1,0 +1,12 @@
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/bin/Debug/net10.0/LocationApp.ServiceDefaults.deps.json
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/bin/Debug/net10.0/LocationApp.ServiceDefaults.dll
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/bin/Debug/net10.0/LocationApp.ServiceDefaults.pdb
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.csproj.AssemblyReference.cache
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.AssemblyInfoInputs.cache
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.AssemblyInfo.cs
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.csproj.CoreCompileInputs.cache
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.dll
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/refint/LocationApp.ServiceDefaults.dll
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/LocationApp.ServiceDefaults.pdb
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.ServiceDefaults/obj/Debug/net10.0/ref/LocationApp.ServiceDefaults.dll

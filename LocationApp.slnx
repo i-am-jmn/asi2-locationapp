@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LocationApp.ApiService/LocationApp.ApiService.csproj" />
+  <Project Path="LocationApp.AppHost/LocationApp.AppHost.csproj" />
+  <Project Path="LocationApp.ServiceDefaults/LocationApp.ServiceDefaults.csproj" />
+  <Project Path="LocationApp.Tests/LocationApp.Tests.csproj" />
+  <Project Path="LocationApp.Web/LocationApp.Web.csproj" />
+</Solution>

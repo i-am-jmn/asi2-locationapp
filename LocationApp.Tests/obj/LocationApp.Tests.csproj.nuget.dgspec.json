@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Tests/LocationApp.Tests.csproj": {}
+  },
+  "projects": {
+    "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/LocationApp.AppHost.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/LocationApp.AppHost.csproj",
+        "projectName": "LocationApp.AppHost",
+        "projectPath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/LocationApp.AppHost.csproj",
+        "packagesPath": "/Users/jmontmain/.nuget/packages/",
+        "outputPath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jmontmain/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net10.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net10.0": {
+            "targetAlias": "net10.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "net10.0": {
+          "targetAlias": "net10.0",
+          "dependencies": {
+            "Aspire.Dashboard.Sdk.osx-arm64": {
+              "target": "Package",
+              "version": "[13.2.4, )",
+              "autoReferenced": true
+            },
+            "Aspire.Hosting.AppHost": {
+              "target": "Package",
+              "version": "[13.2.4, )",
+              "autoReferenced": true
+            },
+            "Aspire.Hosting.Orchestration.osx-arm64": {
+              "target": "Package",
+              "version": "[13.2.4, )",
+              "autoReferenced": true
+            },
+            "Aspire.Hosting.Redis": {
+              "target": "Package",
+              "version": "[13.2.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/jmontmain/.dotnet/sdk/10.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Tests/LocationApp.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Tests/LocationApp.Tests.csproj",
+        "projectName": "LocationApp.Tests",
+        "projectPath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Tests/LocationApp.Tests.csproj",
+        "packagesPath": "/Users/jmontmain/.nuget/packages/",
+        "outputPath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Tests/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jmontmain/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net10.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net10.0": {
+            "targetAlias": "net10.0",
+            "projectReferences": {
+              "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/LocationApp.AppHost.csproj": {
+                "projectPath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/LocationApp.AppHost.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "net10.0": {
+          "targetAlias": "net10.0",
+          "dependencies": {
+            "Aspire.Hosting.Testing": {
+              "target": "Package",
+              "version": "[13.2.4, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.14.1, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[4.4.0, )"
+            },
+            "NUnit.Analyzers": {
+              "target": "Package",
+              "version": "[4.10.0, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.6.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/jmontmain/.dotnet/sdk/10.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
