@@ -1,6 +1,7 @@
 namespace LocationApp.ApiService.Features.Location.Reserver;
 
-public class ReserverRequest
-{
-    
-}
+public record ReserverRequest(
+    string Immatriculation,
+    int LoueurId,
+    DateTime DateDebut,
+    DateTime DateFin);

@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LocationApp.ApiService.Features.Voitures.GetDetail;
 
-public static class VoitureEndpoint
+public static class GetVoitureEndpoint
 {
-    public static void MapVoiture(this IEndpointRouteBuilder app)
+    public static void MapGetVoiture(this IEndpointRouteBuilder app)
     {
         app.MapGet("/voitures/{id}", async (int id, RentalDbContext db) =>
         {
@@ -22,7 +22,8 @@ public static class VoitureEndpoint
                     !db.Locations.Any(l =>
                         l.VoitureId == v.Id &&
                         targetDate >= l.DateDebut &&
-                        targetDate <= l.DateFin)
+                        targetDate <= l.DateFin &&
+                        l.Annuler == false)
                 ))
                 .SingleOrDefaultAsync();
 
@@ -33,13 +34,5 @@ public static class VoitureEndpoint
             
             return Results.Ok(voiture);
         }).WithName("GetVoiture");
-        
-        app.MapPost("/voitures", async (Voiture voiture, RentalDbContext db) =>
-        {
-            db.Voitures.Add(voiture);
-            await db.SaveChangesAsync();
-            
-            return Results.CreatedAtRoute("GetVoiture", new { id = voiture.Id }, voiture);
-        });
     }
 }

@@ -1,7 +1,7 @@
 using LocationApp.ApiService.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace LocationApp.ApiService.Features.Voitures.ListVoitures;
+namespace LocationApp.ApiService.Features.Voitures.GetCatalogue;
 
 public static class ListVoituresEndpoint
 {
@@ -33,7 +33,8 @@ public static class ListVoituresEndpoint
                     !db.Locations.Any(l =>
                         l.VoitureId == v.Id &&
                         targetDate >= l.DateDebut &&
-                        targetDate <= l.DateFin)
+                        targetDate <= l.DateFin &&
+                        l.Annuler == false)
                 ))
                 .ToListAsync();
 

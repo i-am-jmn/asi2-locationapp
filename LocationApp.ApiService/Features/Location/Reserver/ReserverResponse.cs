@@ -1,6 +1,3 @@
 namespace LocationApp.ApiService.Features.Location.Reserver;
 
-public class ReserverResponse
-{
-    
-}
+public record ReserverResponse(int Id, decimal PrixTotal, String Message);

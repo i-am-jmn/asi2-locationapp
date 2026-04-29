@@ -1,15 +1,15 @@
-namespace LocationApp.ApiService.Features.Location;
+namespace LocationApp.ApiService.Features.Location.Services;
 
 public class LocationService
 {
     public decimal CalculerPrixTotal(decimal prixJour, DateTime debut, DateTime fin)
     {
-        var span = fin - debut;
-        if (span.TotalDays < 0)
+        var span = (int) (fin - debut).TotalDays + 1;
+        if (span <= 0)
         {
-            return 0;
+            throw new ArgumentException("La fin doit être postérieure au début");
         }
 
-        return prixJour * (decimal) span.TotalDays;
+        return prixJour * span;
     }
 }
