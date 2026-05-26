@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LocationApp.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ce55a7eeb2b2d214705046b985a07b8666fd9b6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7e8a08454b892b531586563c3eee96b0b93d65e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("LocationApp.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LocationApp.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

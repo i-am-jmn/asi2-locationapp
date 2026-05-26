@@ -114,3 +114,4 @@
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/obj/Debug/net10.0/LocationApp.Web.pdb
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/obj/Debug/net10.0/LocationApp.Web.genruntimeconfig.cache
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/obj/Debug/net10.0/ref/LocationApp.Web.dll
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/obj/Debug/net10.0/LocationApp.Web.sourcelink.json
