@@ -1,0 +1,6 @@
+@LocationApp.PaiementService_HostAddress = http://localhost:5049
+
+GET {{LocationApp.PaiementService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Fg4fR3XCTYg=",
+  "success": true,
+  "projectFilePath": "/Users/jmontmain/RiderProjects/LocationApp/LocationApp.PaiementService/LocationApp.PaiementService.csproj",
+  "expectedPackageFiles": [
+    "/Users/jmontmain/.nuget/packages/microsoft.aspnetcore.openapi/10.0.7/microsoft.aspnetcore.openapi.10.0.7.nupkg.sha512",
+    "/Users/jmontmain/.nuget/packages/microsoft.openapi/2.0.0/microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
