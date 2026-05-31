@@ -1,5 +1,7 @@
 using LocationApp.Web;
 using LocationApp.Web.Components;
+using LocationApp.Web.Features.Voitures.Services;
+using LocationApp.Web.Features.Locations.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,10 +15,14 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddHttpClient<WeatherApiClient>(client =>
 {
-    // This URL uses "https+http://" to indicate HTTPS is preferred over HTTP.
-    // Learn more about service discovery scheme resolution at https://aka.ms/dotnet/sdschemes.
     client.BaseAddress = new("https+http://apiservice");
 });
+
+builder.Services.AddHttpClient<VoitureApiClient>(client =>
+    client.BaseAddress = new("https+http://apiservice"));
+
+builder.Services.AddHttpClient<LocationApiClient>(client =>
+    client.BaseAddress = new("https+http://apiservice"));
 
 var app = builder.Build();
 

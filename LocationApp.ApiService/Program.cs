@@ -26,6 +26,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<LocationService>();
+builder.Services.AddHttpClient<PaiementClient>(client =>
+    client.BaseAddress = new Uri("http://paiementservice"));
 
 builder.Services.AddValidatorsFromAssemblyContaining<ReserverRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateVoitureRequestValidator>();

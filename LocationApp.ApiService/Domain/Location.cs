@@ -30,6 +30,10 @@ public class Location
     [Column("loc_annuler")]
     public Boolean Annuler { get; set; }
 
+    [Required]
+    [Column("loc_paye")]
+    public Boolean Paye { get; set; }
+
     [ForeignKey(nameof(VoitureId))]
     public virtual Voiture Voiture { get; set; } = null!;
 

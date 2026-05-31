@@ -110,3 +110,4 @@
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/bin/Debug/net10.0/HealthChecks.NpgSql.dll
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/bin/Debug/net10.0/Npgsql.dll
 /Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/obj/Debug/net10.0/Aspire/references/LocationApp_Gateway.ProjectMetadata.g.cs
+/Users/jmontmain/RiderProjects/LocationApp/LocationApp.AppHost/obj/Debug/net10.0/Aspire/references/LocationApp_PaiementService.ProjectMetadata.g.cs

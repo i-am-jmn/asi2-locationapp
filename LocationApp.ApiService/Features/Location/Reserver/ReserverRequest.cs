@@ -4,4 +4,6 @@ public record ReserverRequest(
     string Immatriculation,
     int LoueurId,
     DateTime DateDebut,
-    DateTime DateFin);
+    DateTime DateFin,
+    string NumeroCB,
+    DateOnly DateExpirationCB);

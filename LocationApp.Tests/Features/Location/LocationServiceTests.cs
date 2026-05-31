@@ -64,7 +64,7 @@ public class LocationServiceTests
     [Test]
     public void Validation_Immatriculation_DoitEtreAuBonFormat()
     {
-        var request = new ReserverRequest("MauvaisFormat", 1, DateTime.Now, DateTime.Now.AddDays(1));
+        var request = new ReserverRequest("MauvaisFormat", 1, DateTime.Now, DateTime.Now.AddDays(1), "4532015112830366", new DateOnly(2027, 12, 1));
         var validator = new ReserverRequestValidator();
 
         var result = validator.Validate(request);

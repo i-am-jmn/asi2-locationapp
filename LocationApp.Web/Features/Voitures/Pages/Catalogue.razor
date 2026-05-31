@@ -1,0 +1,59 @@
+@page "/voitures"
+@rendermode InteractiveServer
+@using LocationApp.Web.Features.Voitures.Models
+@using LocationApp.Web.Features.Voitures.Services
+@using LocationApp.Web.Features.Voitures.Components
+@inject VoitureApiClient VoitureClient
+
+<PageTitle>Catalogue des voitures</PageTitle>
+
+<h1>Catalogue des voitures</h1>
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <label class="form-label mb-0 fw-semibold">Date :</label>
+    <InputDate @bind-Value="DateFiltrage" class="form-control w-auto" />
+    <button class="btn btn-primary" @onclick="Rechercher">Filtrer</button>
+    <button class="btn btn-outline-secondary" @onclick="ReinitialiserDate">Aujourd'hui</button>
+</div>
+
+@if (voitures == null)
+{
+    <p class="text-muted">Chargement...</p>
+}
+else if (!voitures.Any())
+{
+    <div class="alert alert-info">Aucune voiture trouvée pour cette date.</div>
+}
+else
+{
+    <p class="text-muted mb-3">@voitures.Count voiture(s) — @voitures.Count(v => v.EstDisponible) disponible(s)</p>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var voiture in voitures)
+        {
+            <div class="col">
+                <VoitureCard Voiture="voiture" />
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<VoitureDto>? voitures;
+    private DateTime DateFiltrage { get; set; } = DateTime.Today;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Rechercher();
+    }
+
+    private async Task Rechercher()
+    {
+        voitures = await VoitureClient.GetCatalogueAsync(DateFiltrage);
+    }
+
+    private async Task ReinitialiserDate()
+    {
+        DateFiltrage = DateTime.Today;
+        await Rechercher();
+    }
+}

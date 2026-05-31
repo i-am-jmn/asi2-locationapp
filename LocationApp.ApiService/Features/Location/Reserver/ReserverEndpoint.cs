@@ -9,7 +9,7 @@ public static class ReserverEndpoint
 {
     public static void MapReserver(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/locations", async (ReserverRequest request, IValidator<ReserverRequest> validator, RentalDbContext db, LocationService service) =>
+        app.MapPost("/locations", async (ReserverRequest request, IValidator<ReserverRequest> validator, RentalDbContext db, LocationService service, PaiementClient paiementClient) =>
         {
             var validationResult = await validator.ValidateAsync(request);
 
@@ -17,10 +17,8 @@ public static class ReserverEndpoint
             {
                 return Results.ValidationProblem(validationResult.ToDictionary());
             }
-            
-            var voiture =
-                await db.Voitures.SingleOrDefaultAsync(voiture => voiture.Immatriculation.Equals(request.Immatriculation));
-            
+
+            var voiture = await db.Voitures.SingleOrDefaultAsync(voiture => voiture.Immatriculation.Equals(request.Immatriculation));
             var loueur = db.Loueurs.SingleOrDefault(loueur => loueur.Id == request.LoueurId);
 
             if (voiture is null || loueur is null)
@@ -28,15 +26,17 @@ public static class ReserverEndpoint
                 return Results.NotFound();
             }
 
-            var prix = service.CalculerPrixTotal(voiture.PrixLocationParJour,
-                request.DateDebut, request.DateFin);
+            var prix = service.CalculerPrixTotal(voiture.PrixLocationParJour, request.DateDebut, request.DateFin);
+
+            var paiement = await paiementClient.PayerAsync(request.NumeroCB, request.DateExpirationCB);
 
             var location = new Domain.Location
             {
                 Voiture = voiture,
                 Loueur = loueur,
                 DateDebut = request.DateDebut.ToUniversalTime(),
-                DateFin = request.DateFin.ToUniversalTime()
+                DateFin = request.DateFin.ToUniversalTime(),
+                Paye = paiement.Succes
             };
             db.Locations.Add(location);
             await db.SaveChangesAsync();
@@ -44,7 +44,8 @@ public static class ReserverEndpoint
             return Results.Ok(new ReserverResponse(
                 location.Id,
                 prix,
-                "Super message !"));
+                paiement.Succes,
+                paiement.Message));
         }).WithName("CreerLocation");
     }
 }

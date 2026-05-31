@@ -1,0 +1,30 @@
+@using LocationApp.Web.Features.Voitures.Models
+
+<div class="card h-100 @(Voiture.EstDisponible ? "border-success" : "border-danger")">
+    <div class="card-body">
+        <h5 class="card-title">@Voiture.Marque @Voiture.Modele</h5>
+        <p class="card-text">
+            <small class="text-muted">@Voiture.Immatriculation</small><br />
+            <strong>Catégorie :</strong> @Voiture.Categorie<br />
+            <strong>Prix/jour :</strong> @Voiture.PrixParJour.ToString("C")
+        </p>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        @if (Voiture.EstDisponible)
+        {
+            <span class="badge bg-success">Disponible</span>
+            <a href="/locations/nouvelle?immatriculation=@Voiture.Immatriculation" class="btn btn-sm btn-primary">
+                Réserver
+            </a>
+        }
+        else
+        {
+            <span class="badge bg-danger">Indisponible</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public required VoitureDto Voiture { get; set; }
+}

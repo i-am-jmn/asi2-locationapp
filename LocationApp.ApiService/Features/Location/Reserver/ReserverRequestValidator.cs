@@ -24,5 +24,11 @@ public class ReserverRequestValidator : AbstractValidator<ReserverRequest>
             .NotEmpty()
             .GreaterThanOrEqualTo(x => x.DateDebut)
             .WithMessage("La date de fin doit être égale ou postérieure à la date de début.");
+
+        RuleFor(x => x.NumeroCB)
+            .NotEmpty().WithMessage("Le numéro de CB est obligatoire.");
+
+        RuleFor(x => x.DateExpirationCB)
+            .NotEmpty().WithMessage("La date d'expiration de la CB est obligatoire.");
     }
 }

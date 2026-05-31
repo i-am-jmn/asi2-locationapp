@@ -1,41 +1,49 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.AddServiceDefaults();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
-{
     app.MapOpenApi();
-}
 
-app.UseHttpsRedirection();
+app.MapDefaultEndpoints();
 
-var summaries = new[]
+app.MapPost("/paiement", (PaiementRequest request) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    if (!EstLuhnValide(request.NumeroCB))
+        return Results.Ok(new PaiementResponse(false, "Numéro de CB invalide (algorithme de Luhn)"));
 
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
+    if (request.DateExpiration < DateOnly.FromDateTime(DateTime.Today))
+        return Results.Ok(new PaiementResponse(false, "Carte bancaire expirée"));
+
+    return Results.Ok(new PaiementResponse(true, "Paiement accepté"));
+}).WithName("Payer");
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+static bool EstLuhnValide(string numero)
 {
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+    numero = numero.Replace(" ", "").Replace("-", "");
+    if (numero.Length == 0 || numero.Any(c => !char.IsDigit(c)))
+        return false;
+
+    int somme = 0;
+    bool doubler = false;
+    for (int i = numero.Length - 1; i >= 0; i--)
+    {
+        int chiffre = numero[i] - '0';
+        if (doubler)
+        {
+            chiffre *= 2;
+            if (chiffre > 9) chiffre -= 9;
+        }
+        somme += chiffre;
+        doubler = !doubler;
+    }
+    return somme % 10 == 0;
 }
+
+record PaiementRequest(string NumeroCB, DateOnly DateExpiration);
+record PaiementResponse(bool Succes, string Message);

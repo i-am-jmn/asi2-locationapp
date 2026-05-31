@@ -5,4 +5,5 @@ public record LocationDto(
     int LoueurId,
     DateTime DateDebut,
     DateTime DateFin,
-    bool Annuler);
+    bool Annuler,
+    bool Paye);

@@ -50,6 +50,26 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9fSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Features/Locations/Pages/NouvelleLocation.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvTG9jYXRpb25zL1BhZ2VzL05vdXZlbGxlTG9jYXRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Features/Locations/Pages/RechercheVoiture.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvTG9jYXRpb25zL1BhZ2VzL1JlY2hlcmNoZVZvaXR1cmUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Features/Voitures/Components/VoitureCard.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvVm9pdHVyZXMvQ29tcG9uZW50cy9Wb2l0dXJlQ2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Features/Voitures/Pages/Catalogue.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvVm9pdHVyZXMvUGFnZXMvQ2F0YWxvZ3VlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Features/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvX0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/jmontmain/RiderProjects/LocationApp/LocationApp.Web/Components/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTWFpbkxheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-pfqah1ffki

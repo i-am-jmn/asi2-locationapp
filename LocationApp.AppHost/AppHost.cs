@@ -7,10 +7,16 @@ var postgres = builder.AddPostgres("postgres")
 
 var database = postgres.AddDatabase("RentalDb");
 
+var paiementService = builder
+    .AddProject<Projects.LocationApp_PaiementService>("paiementservice")
+    .WithExternalHttpEndpoints();
+
 var apiService = builder
     .AddProject<Projects.LocationApp_ApiService>("apiservice")
     .WithHttpHealthCheck("/health")
-    .WithReference(database);
+    .WithReference(database)
+    .WithReference(paiementService)
+    .WaitFor(paiementService);
 
 builder.AddProject<Projects.LocationApp_Web>("webfrontend")
     .WithExternalHttpEndpoints()

@@ -1,0 +1,142 @@
+@page "/locations/nouvelle"
+@rendermode InteractiveServer
+@using LocationApp.Web.Features.Locations.Models
+@using LocationApp.Web.Features.Locations.Services
+@inject LocationApiClient LocationClient
+@inject NavigationManager Nav
+
+<PageTitle>Nouvelle location</PageTitle>
+
+<h1>Nouvelle location</h1>
+
+@if (resultat != null)
+{
+    <div class="alert @(resultat.Paye ? "alert-success" : "alert-warning") mt-3">
+        <h5 class="alert-heading">Location créée (ID : @resultat.Id)</h5>
+        <p class="mb-1"><strong>Prix total :</strong> @resultat.PrixTotal.ToString("C")</p>
+        <p class="mb-0"><strong>Paiement :</strong> @resultat.Message</p>
+    </div>
+    <a href="/voitures" class="btn btn-outline-primary mt-3">Retour au catalogue</a>
+}
+else
+{
+    <EditForm Model="modele" OnValidSubmit="Soumettre" class="mt-3">
+        <DataAnnotationsValidator />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <h5>Informations de location</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Immatriculation</label>
+                    <InputText @bind-Value="modele.Immatriculation" class="form-control" placeholder="AA-123-BB" />
+                    <ValidationMessage For="@(() => modele.Immatriculation)" class="text-danger small" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">ID Loueur</label>
+                    <InputNumber @bind-Value="modele.LoueurId" class="form-control" />
+                    <ValidationMessage For="@(() => modele.LoueurId)" class="text-danger small" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date de début</label>
+                    <InputDate @bind-Value="modele.DateDebut" class="form-control" />
+                    <ValidationMessage For="@(() => modele.DateDebut)" class="text-danger small" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date de fin</label>
+                    <InputDate @bind-Value="modele.DateFin" class="form-control" />
+                    <ValidationMessage For="@(() => modele.DateFin)" class="text-danger small" />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Paiement</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Numéro de carte bancaire</label>
+                    <InputText @bind-Value="modele.NumeroCB" class="form-control" placeholder="4532015112830366" />
+                    <ValidationMessage For="@(() => modele.NumeroCB)" class="text-danger small" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date d'expiration</label>
+                    <div class="d-flex gap-2">
+                        <div>
+                            <InputNumber @bind-Value="modele.MoisExpiration" class="form-control" placeholder="Mois" style="width: 100px;" />
+                            <small class="text-muted">Mois (1-12)</small>
+                            <ValidationMessage For="@(() => modele.MoisExpiration)" class="text-danger small" />
+                        </div>
+                        <div>
+                            <InputNumber @bind-Value="modele.AnneeExpiration" class="form-control" placeholder="Année" style="width: 110px;" />
+                            <small class="text-muted">Année</small>
+                            <ValidationMessage For="@(() => modele.AnneeExpiration)" class="text-danger small" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (erreur != null)
+        {
+            <div class="alert alert-danger mt-2">@erreur</div>
+        }
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-success" disabled="@enCours">
+                @(enCours ? "Envoi en cours..." : "Réserver et payer")
+            </button>
+            <a href="/voitures" class="btn btn-outline-secondary ms-2">Annuler</a>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Immatriculation { get; set; }
+
+    private NouvelleLocationFormModel modele = new();
+    private ReserverResponse? resultat;
+    private string? erreur;
+    private bool enCours;
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(Immatriculation))
+            modele.Immatriculation = Immatriculation;
+    }
+
+    private async Task Soumettre()
+    {
+        if (modele.DateFin < modele.DateDebut)
+        {
+            erreur = "La date de fin doit être postérieure ou égale à la date de début.";
+            return;
+        }
+
+        enCours = true;
+        erreur = null;
+        try
+        {
+            var request = new ReserverRequest(
+                modele.Immatriculation,
+                modele.LoueurId,
+                modele.DateDebut,
+                modele.DateFin,
+                modele.NumeroCB,
+                new DateOnly(modele.AnneeExpiration, modele.MoisExpiration, 1));
+
+            resultat = await LocationClient.CreerLocationAsync(request);
+        }
+        catch (Exception ex)
+        {
+            erreur = ex.Message;
+        }
+        finally
+        {
+            enCours = false;
+        }
+    }
+}

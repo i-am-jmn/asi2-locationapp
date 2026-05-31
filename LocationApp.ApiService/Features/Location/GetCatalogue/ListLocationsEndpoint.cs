@@ -17,7 +17,7 @@ public static class ListLocationsEndpoint
             }
             
             var locations = await query.Select(location => new LocationDto(location.Voiture.Immatriculation,
-                location.LoueurId, location.DateDebut, location.DateFin, location.Annuler)).ToListAsync();
+                location.LoueurId, location.DateDebut, location.DateFin, location.Annuler, location.Paye)).ToListAsync();
             return Results.Ok(locations);
         }).WithName("GetLocations");
     }

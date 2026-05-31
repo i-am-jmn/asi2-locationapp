@@ -11,6 +11,7 @@
     <ItemGroup>
         <ProjectReference Include="..\LocationApp.ApiService\LocationApp.ApiService.csproj"/>
         <ProjectReference Include="..\LocationApp.Gateway\LocationApp.Gateway.csproj" />
+        <ProjectReference Include="..\LocationApp.PaiementService\LocationApp.PaiementService.csproj" />
         <ProjectReference Include="..\LocationApp.Web\LocationApp.Web.csproj"/>
     </ItemGroup>
 

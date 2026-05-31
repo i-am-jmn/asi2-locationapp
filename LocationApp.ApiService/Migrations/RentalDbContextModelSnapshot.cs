@@ -47,6 +47,10 @@ namespace LocationApp.ApiService.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("lou_id");
 
+                    b.Property<bool>("Paye")
+                        .HasColumnType("boolean")
+                        .HasColumnName("loc_paye");
+
                     b.Property<int>("VoitureId")
                         .HasColumnType("integer")
                         .HasColumnName("voi_id");
